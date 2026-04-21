@@ -1,0 +1,17 @@
+import { render, screen } from "@testing-library/react";
+import { {{ pascalCase name }} } from ".";
+
+describe("{{ pascalCase name }} Component", () => {
+  it("Should render the {{ pascalCase name }} component with children", () => {
+    render(
+      <{{ pascalCase name }} testId="element-test" className="btn-primary">
+        <p>Test Content</p>
+      </{{ pascalCase name }}>,
+    );
+
+    const content = screen.getByTestId("element-test");
+    expect(content).toHaveClass("btn-primary");
+    expect(content).toBeInTheDocument();
+    expect(content).toMatchSnapshot();
+  });
+});

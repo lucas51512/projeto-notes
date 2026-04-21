@@ -1,0 +1,41 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { userEvent, within, expect } from "storybook/test";
+import { {{ pascalCase name }} } from ".";
+
+const meta: Meta<typeof {{ pascalCase name }}> = {
+  component: {{ pascalCase name }},
+  tags: ["new"],
+  args: {
+    children: "{{pascalCase name}} Content",
+    testId: "element-test",
+  },
+  argTypes: {
+    className: {
+      control: { disable: true },
+    },
+  },
+};
+
+export default meta;
+
+type Story = StoryObj<typeof {{ pascalCase name }}>;
+
+/*
+ * See https://storybook.js.org/docs/writing-tests/component-testing
+ * to learn more about using the canvasElement to query the DOM
+ */
+export const Default: Story = {
+  play: ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    // 👇 Simulate interactions with the component
+    const element = canvas.getByTestId("element-test");
+
+    // See https://storybook.js.org/docs/essentials/actions#automatically-matching-args to learn how to setup logging in the Actions panel
+    userEvent.click(element);
+
+    // 👇 Assert DOM structure
+    expect(element).toBeInTheDocument();
+    expect(canvas.getByText("{{pascalCase name}} Content")).toBeInTheDocument();
+  },
+};

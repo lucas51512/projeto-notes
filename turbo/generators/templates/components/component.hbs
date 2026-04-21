@@ -1,0 +1,19 @@
+import { cn } from "@repo/ui/shadcn";
+import type { {{ pascalCase name }}Props } from "./index.types";
+
+function {{ pascalCase name }}({ children, className, testId = "{{ lowerCase name }}", ...rest }: {{ pascalCase name }}Props) {
+  return (
+    <div
+      data-testid={testId}
+      className={cn(
+        "decoder:bg-primary decoder:text-primary-foreground",
+        className,
+      )}
+      {...rest}
+    >
+      {children}
+    </div>
+  );
+}
+
+export { {{ pascalCase name }}, type {{ pascalCase name }}Props };
